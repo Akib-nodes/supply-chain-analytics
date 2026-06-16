@@ -1,0 +1,31 @@
+# Large CSV data files (too big for GitHub)
+*.csv
+*.json
+
+# But keep small reference files
+!SupplyChainDataset/customers.csv
+!SupplyChainDataset/products.csv
+!SupplyChainDataset/suppliers.csv
+!SupplyChainDataset/warehouses.csv
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temp files
+*.tmp
+*.bak

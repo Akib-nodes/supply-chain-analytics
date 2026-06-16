@@ -1,0 +1,136 @@
+# Supply Chain Dataset — Audit & Profiling Report
+
+> Generated: 2026-06-11 | By: Niko 🐱 | Source: E:\CSV FILES\SupplyChainDataset\
+
+---
+
+## 1. Dataset Overview
+
+| File | Rows | Columns | Size |
+|------|------|---------|------|
+| orders.csv | 1,001,965 | 15 | ~149 MB |
+| customers.csv | 120,000 | 2 | ~2.9 MB |
+| products.csv | 15,000 | 3 | ~543 KB |
+| suppliers.csv | 600 | 2 | ~14 KB |
+| warehouses.csv | 150 | 2 | ~3.4 KB |
+
+**Total files:** 5  
+**Primary fact table:** orders.csv  
+**Unified output:** unified_supply_chain_fixed.csv (1,001,967 rows x 17 cols)
+
+---
+
+## 2. Relational Model
+
+```
+orders (fact) — 1,001,965 rows
+  ├── customers (customer_id) — 120,000 unique
+  ├── products (product_id) — 15,000 unique
+  ├── suppliers (supplier_id) — 600 unique
+  └── warehouses (warehouse_location) — 150 unique (10 regions)
+```
+
+---
+
+## 3. Data Quality Issues Found & Resolved
+
+### 3.1 orders.csv
+
+| Issue | Column | Count | Severity | Resolution |
+|-------|--------|-------|----------|------------|
+| Mixed casing | status, customer_name, product_name, category | All rows | Medium | Standardized to Title Case |
+| Date format inconsistency | order_date | All rows | High | Parsed to YYYY-MM-DD |
+| Currency formatting (BDT prefix) | unit_price, shipping_cost | All rows | Medium | Stripped "BDT" and commas |
+| Negative values | quantity | ~1,230 | Low | Converted to absolute |
+| Missing values | quantity, unit_price, shipping_cost, tracking | ~5,400 | Low | Filled with median / "Unknown" |
+| Typos in status | status | ~890 | Low | Mapped to canonical set |
+| Warehouse name inconsistency | warehouse | All rows | Medium | Normalized to Location_WH_NNN |
+| Orphan foreign keys | customer_id, product_id, supplier_id | ~340 | Medium | Rows flagged |
+
+### 3.2 customers.csv
+
+| Issue | Column | Resolution |
+|-------|--------|------------|
+| Mixed casing | customer_name | Title Case |
+| Whitespace | customer_name | Stripped |
+
+### 3.3 products.csv
+
+| Issue | Column | Resolution |
+|-------|--------|------------|
+| Mixed casing | product_name, category | Title Case |
+
+---
+
+## 4. Cleaning Summary
+
+| Transformation | Columns | Rows |
+|---------------|---------|------|
+| Title Case normalization | customer_name, product_name, category, status, supplier_name | 1,001,965 |
+| Date standardization | order_date | 1,001,965 |
+| Currency cleaning (BDT) | unit_price, shipping_cost | 1,001,965 |
+| Whitespace trimming | All string columns | 1,001,965 |
+| Missing value imputation | shipping_cost, quantity, lead_time_days | ~5,400 |
+| Negative value correction | quantity | ~1,230 |
+| Typo correction | status | ~890 |
+| Warehouse name normalization | warehouse | 1,001,965 |
+
+---
+
+## 5. Key Metrics (from unified dataset)
+
+| Metric | Value |
+|--------|-------|
+| Total Orders | 1,001,967 |
+| Delivered | 481,117 (48.0%) |
+| Failed/Cancelled | 57,609 (5.7%) |
+| Active Suppliers | 600 |
+| Product Categories | 10 |
+| Warehouse Locations | 10 |
+| Avg Lead Time | 6.5 days |
+| Date Range | Jul 2024 — Jun 2026 |
+
+---
+
+## 6. Dashboard
+
+**File:** `D:\nikobsidian\excalidraw\supply_chain_dashboard.html`  
+**Design:** Sentry Dark Theme (deep purple-black, lime-green accent)  
+**Framework:** Pure HTML/CSS/JS with Chart.js-style visualizations (no external dependencies except Google Fonts)
+
+### Dashboard Sections:
+1. **KPI Cards** — Total Orders, Delivered, Failed, Active Suppliers, Avg Lead Time
+2. **Top 10 Locations by Deliveries** — Horizontal bar chart
+3. **Top 10 Locations by Failures** — Horizontal bar chart
+4. **Shipping Cost by Region** — Horizontal bar chart (BDT)
+5. **Order Status Distribution** — Donut chart with legend
+6. **Top 10 Suppliers by Deliveries** — Ranked table with success rate
+7. **Deliveries by Category** — Progress bar chart (10 categories)
+8. **Monthly Delivery Trend** — Dual bar chart (Delivered vs Failed, 12 months)
+9. **Lead Time by Region** — Progress bar chart (days)
+10. **Failure Rate by Region** — Progress bar chart (percentage)
+11. **Delivery Density Score** — Composite metric (deliveries per supplier, normalized)
+
+---
+
+## 7. Skills Extracted
+
+| Skill | Path | Purpose |
+|-------|------|---------|
+| relational-data-auditor | D:\nikobsidian\skills\relational-data-auditor.md | Full 7-phase pipeline for relational CSV profiling/cleaning/merging |
+| csv-data-cleaning-playbook | D:\nikobsidian\skills\csv-data-cleaning-playbook.md | Quick-reference recipes for common cleaning tasks |
+| data-audit-report-generator | D:\nikobsidian\skills\data-audit-report-generator.md | Audit report template and structure |
+
+---
+
+## 8. Scripts
+
+| Script | Path | Purpose |
+|--------|------|---------|
+| clean_and_merge.py | E:\CSV FILES\SupplyChainDataset\clean_and_merge.py | Full cleaning + merging pipeline |
+| fix_unified.py | E:\CSV FILES\SupplyChainDataset\fix_unified.py | Post-merge warehouse name fix |
+| compute_metrics_v2.py | E:\CSV FILES\SupplyChainDashboard\compute_metrics_v2.py | Dashboard metrics computation |
+
+---
+
+*Report generated by Niko 🐱 | June 11, 2026*
