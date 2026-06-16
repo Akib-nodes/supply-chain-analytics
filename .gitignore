@@ -29,3 +29,6 @@ desktop.ini
 # Temp files
 *.tmp
 *.bak
+
+# Allow assets (screenshots, images for README)
+!assets/
