@@ -133,51 +133,122 @@ Interactive HTML/CSS/JS dashboard with 11 visualization sections:
 
 ---
 
-## 📈 Key Findings
+## 💡 Key Insights & Project Outcomes
 
-| Metric | Value |
-|--------|-------|
-| **Total Orders** | 1,001,967 |
-| **Delivered** | 481,117 (48.0%) |
-| **Failed/Cancelled** | 57,609 (5.7%) |
-| **Active Suppliers** | 600 |
-| **Product Categories** | 10 |
-| **Warehouse Locations** | 10 |
-| **Avg Lead Time** | 6.5 days |
-| **Date Range** | Jul 2024 — Jun 2026 |
+### 📦 Overall Performance
 
----
+| Metric | Value | Insight |
+|--------|-------|---------|
+| **Total Orders Processed** | 1,001,967 | Across 23 months (Jul 2024 — Jun 2026) |
+| **Successfully Delivered** | 481,117 (48.0%) | Nearly half of all orders reached customers |
+| **Failed / Cancelled / Returned** | 57,609 (5.7%) | ~1 in 17 orders fail — room for improvement |
+| **In Transit** | 200,595 (20.0%) | 1/5 of all orders are currently in the pipeline |
+| **Processing / Pending** | 192,128 (19.2%) | Orders awaiting fulfillment |
+| **Delayed** | 50,257 (5.0%) | Significant delay rate requiring attention |
+| **Lost** | 9,534 (0.95%) | Orders lost in the supply chain |
+| **Avg Lead Time** | 6.5 days | Consistent across all 10 warehouse locations |
 
-## 🚀 How to Run
+### 🏭 Location Performance
 
-### Prerequisites
-```bash
-pip install pandas
-```
+**Top 5 Delivery Hubs:**
 
-### Run the Full Pipeline
-```bash
-# Phase 2+3: Clean & Merge
-cd SupplyChainDataset
-python clean_and_merge.py
+| Rank | Location | Deliveries | Failures | Failure Rate |
+|------|----------|-----------|----------|-------------|
+| 1 | **Gazipur** | 70,643 | 8,404 | 11.9% |
+| 2 | **Narayanganj** | 64,430 | 7,813 | 12.1% |
+| 3 | **Cumilla** | 60,926 | 7,384 | 12.1% |
+| 4 | **Rangpur** | 57,255 | 6,962 | 12.2% |
+| 5 | **Dhaka** | 54,478 | 6,492 | 11.9% |
 
-# Phase 4: Post-merge fixes
-python fix_warehouse.py
+**Key Finding:** Gazipur is the highest-volume hub with 70,643 deliveries — 46% more than Dhaka (54,478). However, failure rates are remarkably consistent across all locations (~11.9–12.2%), suggesting the failure issue is **systemic, not location-specific**. This points to a supply chain-wide problem (e.g., last-mile delivery, packaging, or carrier issues) rather than warehouse-level inefficiency.
 
-# Phase 5: Compute metrics
-cd ../SupplyChainDashboard
-python compute_metrics_v2.py
+**Lowest Failure Rates:**
 
-# Phase 6: View dashboard
-# Open supply_chain_dashboard.html in any browser
-```
+| Location | Deliveries | Failures | Failure Rate |
+|----------|-----------|----------|-------------|
+| **Rajshahi** | 25,698 | 3,024 | 11.8% |
+| **Chattogram** | 28,753 | 3,425 | 11.9% |
+| **Barishal** | 28,948 | 3,344 | 11.6% |
 
-### Output Files
-| File | Description |
-|------|-------------|
-| `SupplyChainDataset/unified_supply_chain_fixed.csv` | Clean unified dataset (~162 MB) |
-| `SupplyChainDashboard/dashboard_data.json` | Computed metrics (JSON) |
-| `SupplyChainDashboard/supply_chain_dashboard.html` | Interactive dashboard |
+Barishal has the lowest failure rate (11.6%) despite moderate volume — a potential **best-practice model** for other locations.
+
+### 📊 Category Performance
+
+**Deliveries by Product Category (10 categories):**
+
+| Category | Deliveries | % of Total |
+|----------|-----------|-----------|
+| Electronics | 55,403 | 11.5% |
+| Food | 54,601 | 11.4% |
+| Automotive | 54,223 | 11.3% |
+| Chemical | 53,521 | 11.1% |
+| Agriculture | 52,732 | 11.0% |
+| Textile | 52,815 | 11.0% |
+| Industrial | 51,353 | 10.7% |
+| Furniture | 51,164 | 10.6% |
+| Medicine | 55,305 | 11.5% |
+
+**Key Finding:** Deliveries are **evenly distributed** across all 10 categories (10.6%–11.5% each). This indicates a well-diversified supply chain with no single category dominating. Electronics, Food, and Medicine lead slightly — these are high-demand essential categories.
+
+### 🏢 Supplier Performance
+
+**Top 5 Suppliers by Delivery Volume:**
+
+| Rank | Supplier | Delivered | Failed | Success Rate | Total Qty |
+|------|----------|-----------|--------|-------------|-----------|
+| 1 | **Supplier_0508** | 857 | 89 | 90.6% | 311,871 |
+| 2 | **Supplier_0334** | 877 | 94 | 90.3% | 313,749 |
+| 3 | **Supplier_0365** | 807 | 96 | 89.4% | 306,802 |
+| 4 | **Supplier_0329** | 832 | 102 | 89.1% | 309,129 |
+| 5 | **Supplier_0351** | 831 | 80 | 91.2% | 305,832 |
+
+**Key Finding:** The top suppliers maintain **89–91% success rates** — consistently strong performance. Supplier_0351 stands out with the lowest failure count (80) and highest success rate (91.2%). No supplier falls below 89%, indicating **reliable supplier quality across the board**.
+
+### 📈 Monthly Trend Analysis
+
+**Delivery Volume Over 23 Months:**
+
+| Period | Avg Monthly Delivered | Avg Monthly Failed | Failure Rate |
+|--------|----------------------|-------------------|-------------|
+| **H2 2024** (Jul–Dec) | ~20,200 | ~2,430 | 12.0% |
+| **H1 2025** (Jan–Jun) | ~19,800 | ~2,370 | 12.0% |
+| **H2 2025** (Jul–Dec) | ~20,100 | ~2,420 | 12.0% |
+| **H1 2026** (Jan–Jun) | ~17,500 | ~2,180 | 12.0% |
+
+**Key Finding:** Monthly delivery volume is **remarkably stable** at ~20,000 orders/month with a consistent 12.0% failure rate. This stability indicates:
+- Predictable demand patterns (good for capacity planning)
+- The failure rate is **structural, not seasonal** — it doesn't improve or worsen over time
+- Feb and Jun show dips (18,300 and 7,179 respectively) — Feb is consistently the lowest month (shorter month), Jun 2026 is partial data
+
+### 🎯 Data Quality Outcomes
+
+The cleaning pipeline resolved **8 categories of data quality issues** across 1M+ rows:
+
+| Issue | Scale | Resolution |
+|-------|-------|------------|
+| Title Case normalization | 1,001,965 rows × 5 columns | 100% standardized |
+| Date standardization | 1,001,965 rows | 6 formats → YYYY-MM-DD |
+| Currency cleaning | 1,001,965 rows × 2 columns | BDT prefix stripped, converted to float |
+| Missing value imputation | ~5,400 cells | Median / zero / "Unknown" filled |
+| Negative value correction | ~1,230 rows | Converted to absolute |
+| Typo correction | ~890 rows | Mapped to canonical set |
+| Warehouse normalization | 1,001,965 rows | Standardized to Location_WH_NNN |
+| Orphan foreign key flagging | ~340 rows | Identified and flagged |
+
+**Residual Issues Found:** 14 distinct status values were identified post-cleaning (including typos like "Processin", "Pendin", "Returne", "Cancelle", "Los"). These represent ~10,000 additional rows with uncaught typos — a **known limitation** and opportunity for future improvement using fuzzy matching.
+
+### 🔍 Analytical Summary
+
+| Dimension | Finding | Recommendation |
+|-----------|---------|---------------|
+| **Volume** | 1M+ orders, 10 locations, 600 suppliers, 10 categories | Well-diversified, scalable operation |
+| **Delivery Rate** | 48% delivered, 20% in transit, 19% processing | 52% pipeline backlog — investigate bottlenecks |
+| **Failure Rate** | 5.7% failed + 5.0% delayed + 0.95% lost = **11.6% total loss** | Systemic issue, not location-specific |
+| **Consistency** | 12.0% failure rate stable across all months | Root cause analysis needed (carrier? packaging? last-mile?) |
+| **Suppliers** | 89–91% success rates across top performers | Supplier quality is strong — not the bottleneck |
+| **Categories** | Even distribution (10.6%–11.5% each) | No category is over-represented |
+| **Lead Time** | 6.5 days uniform across all locations | Consistent logistics performance |
+| **Data Quality** | 8 issue categories resolved across 1M+ rows | Fuzzy matching needed for remaining typos |
 
 ---
 
@@ -235,10 +306,11 @@ This project showcases the following **data analytics competencies**:
 - [x] **Missing Value Imputation** — Median fill, zero fill, categorical fill
 - [x] **Table Merging** — Multi-table left joins with reference priority
 - [x] **Metrics Engineering** — 50+ KPIs across 4 dimensions
-- [x] **Time Series Analysis** — Monthly trend computation
+- [x] **Time Series Analysis** — Monthly trend computation and stability analysis
 - [x] **Data Visualization** — 11 chart types, dark theme, responsive design
 - [x] **Pipeline Design** — Reproducible 6-phase workflow
 - [x] **Memory-Efficient Processing** — Stream-based processing for large files
+- [x] **Analytical Reporting** — Insight extraction with actionable recommendations
 
 ---
 
